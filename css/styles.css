@@ -346,7 +346,7 @@ li .favorite-button,
   font-size: 0.9rem;
 }
 
-.favorite-button[aria-pressed="true"] {
+.favorite-button.is-saved {
   color: var(--cream);
   background-color: var(--brown);
   border-color: var(--brown);

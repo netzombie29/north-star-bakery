@@ -91,9 +91,10 @@ function updateFavoriteButtons() {
     const id = button.dataset.item;
     const name = PRODUCTS[id].name;
     const isSaved = list.indexOf(id) !== -1;
-    button.textContent = isSaved ? "Remove from list" : "Add to list";
-    button.setAttribute("aria-pressed", String(isSaved));
-    button.setAttribute("aria-label", (isSaved ? "Remove " : "Add ") + name + (isSaved ? " from" : " to") + " my pre-order list");
+    const action = isSaved ? "Remove from list" : "Add to list";
+    button.textContent = action;
+    button.classList.toggle("is-saved", isSaved);
+    button.setAttribute("aria-label", action + ": " + name);
   });
 }
 
